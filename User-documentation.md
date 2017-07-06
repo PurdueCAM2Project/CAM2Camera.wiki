@@ -70,6 +70,10 @@ In addition to the queries described above, you can specify your request even fu
 
 Examples:
 
+Instead of just getting all cameras from the database, we may want to get all cameras from India that have framerate between 0.3 and 20 frames per second. In that case, we would send the following request:
+```bash
+curl --request "GET" <cam2_domain>/cameras.json?country=Kenya&framerate_min=0.3&framerate_max=20
+```
 
 <a name="post"></a>
 ## Adding new cameras
