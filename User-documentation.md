@@ -123,6 +123,7 @@ curl --header "Content-Type: application/json" --data "$DATA" localhost:8000/cam
 
 <a name="put"></a>
 ## Updating cameras
+_In progress_
 
 <a name="delete"></a>
 ## Deleting cameras
