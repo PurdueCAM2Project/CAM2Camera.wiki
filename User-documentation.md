@@ -18,14 +18,14 @@ In addition to these three different types of queries, you can apply certain fil
 In order to get all cameras from the CAM2 database, you send a GET request to the API at the URI <cam2_domain>/cameras.json. The response to this request is a JSON representation of the cameras. 
 For example:    
 ```bash
-curl --request "GET" <cam2_domain>/cameras.json
+curl --request "GET" <cam2api_domain>/cameras.json
 ```
 <a name="radius"></a>
 ### Query by radius 
 In case you want to retrieve all cameras that are in certain radius from a given geographical location, you need to send the query specifying latitude and longitude of that location, as well as radius in which you want these cameras to be. The response to this request is a list of cameras in a JSON representation. Note: For latitude we use negative number south of equator and positive north of equator, for longitude negative values west of Prime Meridian and positive values east of Prime Meridian. Unit for the radius is kilometers.
 Example:
 ```bash
-curl --request "GET" <cam2_domain>/query/lat=20.12,lon=13.621,radius=12.json
+curl --request "GET" <cam2api_domain>/query/lat=20.12,lon=13.621,radius=12.json
 ```
 In this example, the result would be a JSON representation of all cameras that are in the 12 kilometers radius from the point 20.12 degrees North, 13.621 East. Note: latitude and longitude can have up to 4 decimal places, while radius has to be an integer.
 <a name="count"></a>
@@ -33,7 +33,7 @@ In this example, the result would be a JSON representation of all cameras that a
 If you want to get certain number of cameras that are closest to a given geographical location, you need to send the query specifying latitude and longitude of that location, as well as the number of cameras that you want to receive. The response to this request is a list of cameras in a JSON representation. Note: For latitude we use negative number south of equator and positive north of equator, for longitude negative values west of Prime Meridian and positive values east of Prime Meridian.
 Example:  
 ```bash
-curl --request "GET" <cam2_domain>/query/lat=-11,lon=0.4562,count=54.json
+curl --request "GET" <cam2api_domain>/query/lat=-11,lon=0.4562,count=54.json
 ```
 In this example, the result would be a JSON representation of 54 cameras that are closest to the point 11 degrees South, 0.4562 East. Note: latitude and longitude can have up to 4 decimal places, while count has to be an integer.
 ### Filters <a name="filters"></a>
@@ -72,11 +72,11 @@ Examples:
 
 Instead of just getting all cameras from the database, we may want to get all cameras from India that have framerate between 0.3 and 20 frames per second. In that case, we would send the following request:
 ```bash
-curl --request "GET" <cam2_domain>/cameras.json?country=Kenya&framerate_min=0.3&framerate_max=20
+curl --request "GET" <cam2api_domain>/cameras.json?country=Kenya&framerate_min=0.3&framerate_max=20
 ```
 If we want to get 54 cameras closest to the latitude -11 degrees and longitude 0.4562 degrees that have been added to the database after July 4th of 2017, we would send the following request:
 ```bash
-curl --request "GET" <cam2_domain>/query/lat=-11,lon=0.4562,count=54.json?added_after=07/04/2017
+curl --request "GET" <cam2api_domain>/query/lat=-11,lon=0.4562,count=54.json?added_after=07/04/2017
 ```
 <a name="post"></a>
 ## Adding new cameras
@@ -104,7 +104,7 @@ In case you have admin permissions, you will be able to add new cameras to the d
 * _traffic_ - camera recording traffic (True or False)
 * _inactive_ - camera is not active (True or False)
 
-When POST request is sent to the server at the URI <cam2_domain>/cameras, server will either respond with the camera's JSON showing the camera as added to the database, or it will return appropriate error code and the message describing the error that was encountered while adding camera to the database.
+When POST request is sent to the server at the URI <cam2api_domain>/cameras, server will either respond with the camera's JSON showing the camera as added to the database, or it will return appropriate error code and the message describing the error that was encountered while adding camera to the database.
 
 Example of a bash script adding a camera:
 ```bash
@@ -118,7 +118,7 @@ DATA='{"camera_id": 13452,
         "source_url": "www.google.com",
         "resolution_w": 1920,
         "resolution_h": 1080}'
-curl --header "Content-Type: application/json" --data "$DATA" localhost:8000/cameras/
+curl --header "Content-Type: application/json" --data "$DATA" <cam2api_domain>/cameras/
 ```
 
 <a name="put"></a>
@@ -127,3 +127,10 @@ _In progress_
 
 <a name="delete"></a>
 ## Deleting cameras
+If you are a CAM2 admin, you will have the permissions to delete cameras from our database using the API. In order to do this, you have to know the camera_id of the camera that you want to delete. Once you have that information, you need to send DELETE request to the API to the URL <cam2api_domain>/<camera_id>.json, and the selected camera will be deleted.
+
+Example:
+```bash
+curl --request "DELETE" <cam2api_domain>/1234.json
+```
+In this example, camera with the camera_id 1234 would be deleted from the database
