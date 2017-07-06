@@ -37,6 +37,33 @@ curl --request "GET" <cam2_domain>/query/lat=-11,lon=0.4562,count=54.json
 ```
 In this example, the result would be a JSON representation of 54 cameras that are closest to the point 11 degrees South, 0.4562 East. Note: latitude and longitude can have up to 4 decimal places, while count has to be an integer.
 ### Filters <a name="filters"></a>
+In addition to the queries described above, you can specify your request even further by adding some query parameters (filters). **These filters are applied to all cameras in the database, after which your particular query is processed.** You can specify as many query parameters as you want, and they will be connected by logical AND. The list of available filters:
+* _city_ - city where cameras are located
+* _state_ - state where cameras are located (only applicable to the US)
+* _country_ - country where cameras are located
+* _camera\_type_ - type of the cameras (Non_IP or IP)
+* _lat_ - latitude of the cameras
+* _lat\_min_ - minimum latitude of all cameras (everything north of the latitude)
+* _lat\_max_ - maximum latitude of all cameras (everything south of the latitude)
+* _lng_ - longitude of the cameras
+* _lng\_min_ - minimum longitude of all cameras (everything east of the longitude)
+* _lng\_max_ - maximum longitude of all cameras (everything west of the longitude)
+* _framerate_ - framerate of the cameras
+* _framerate\_min_ - minimum framerate of the cameras
+* _framerate\_max_ - maximum framerate of the cameras
+* _source_ - provider of the cameras
+* _resolution\_w_ - resolution width of the cameras
+* _resolution\_w\_min_ - minimum resolution width of the cameras
+* _resolution\_w\_max_ - maximum resolution width of the cameras
+* _resolution\_h_ - resolution height of the cameras
+* _resolution\_h\_min_ - minimum resolution height of the cameras
+* _resolution\_h\_max_ - maximum resolution height of the cameras
+* _id_ - camera id
+* _video_ - is camera a video stream (True or False)
+* _outdoors_ - is camera outdoors (True or False)
+* _traffic_ - is camera recording traffic (True or False)
+
+
 
 <a name="post"></a>
 ## Adding new cameras
