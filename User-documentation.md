@@ -13,20 +13,23 @@ When querying the CAM2 database through our API, you can use three different met
 * retrieve all cameras in the certain [radius](#radius) from a given geographical location
 * retrieve certain [number of cameras](#count) closest to a given geographical location
 In addition to these three different types of queries, you can apply certain filters to your query results, as described [here](#filters). Note: all examples below are performed using [curl](https://curl.haxx.se/), but any other software with similar capabilities can be used.
-### Retrieve all cameras <a name="all"></a>
+<a name="all"></a>
+### Retrieve all cameras 
 In order to get all cameras from the CAM2 database, you send a GET request to the API at the URI <cam2_domain>/cameras.json. The response to this request is a JSON representation of the cameras. 
 For example:    
 ```bash
 curl --request "GET" <cam2_domain>/cameras.json
 ```
-### Query by radius <a name="radius></a>
+<a name="radius></a>
+### Query by radius 
 In case you want to retrieve all cameras that are in certain radius from a given geographical location, you need to send the query specifying latitude and longitude of that location, as well as radius in which you want these cameras to be. The response to this request is a list of cameras in a JSON representation. Note: For latitude we use negative number south of equator and positive north of equator, for longitude negative values west of Prime Meridian and positive values east of Prime Meridian. Unit for the radius is kilometers.
 Example:
 ```bash
 curl --request "GET" <cam2_domain>/query/lat=20.12,lon=13.621,radius=12.json
 ```
 In this example, the result would be a JSON representation of all cameras that are in the 12 kilometers radius from the point 20.12 degrees North, 13.621 East. Note: latitude and longitude can have up to 4 decimal places, while radius has to be an integer.
-### Query by number <a name="count"></a>
+<a name="count"></a>
+### Query by number 
 ### Filters <a name="filters"></a>
 
 <a name="post"></a>
