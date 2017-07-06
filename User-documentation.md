@@ -74,7 +74,10 @@ Instead of just getting all cameras from the database, we may want to get all ca
 ```bash
 curl --request "GET" <cam2_domain>/cameras.json?country=Kenya&framerate_min=0.3&framerate_max=20
 ```
-
+If we want to get 54 cameras closest to the latitude -11 degrees and longitude 0.4562 degrees that have been added to the database after July 4th of 2017, we would send the following request:
+```bash
+curl --request "GET" <cam2_domain>/query/lat=-11,lon=0.4562,count=54.json?added_after=07/04/2017
+```
 <a name="post"></a>
 ## Adding new cameras
 
