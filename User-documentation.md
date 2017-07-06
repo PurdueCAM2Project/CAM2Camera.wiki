@@ -62,7 +62,13 @@ In addition to the queries described above, you can specify your request even fu
 * _video_ - is camera a video stream (True or False)
 * _outdoors_ - is camera outdoors (True or False)
 * _traffic_ - is camera recording traffic (True or False)
+* _inactive_ - is camera inactive (True or False)
+* _added\_before_ - specifying the latest date that the cameras were added at (MM/DD/YYYY)
+* _added\_after_ - specifying the earliest date that the cameras were added at (MM/DD/YYYY)
+* _updated\_before_ - specifying the latest date that the cameras were updated at (MM/DD/YYYY)
+* _updated\_after_ - specifying the earliest date that the cameras were updated at (MM/DD/YYYY)
 
+Examples:
 
 
 <a name="post"></a>
