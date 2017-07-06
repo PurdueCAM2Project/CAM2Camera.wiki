@@ -20,7 +20,7 @@ For example:
 ```bash
 curl --request "GET" <cam2_domain>/cameras.json
 ```
-<a name="radius></a>
+<a name="radius"></a>
 ### Query by radius 
 In case you want to retrieve all cameras that are in certain radius from a given geographical location, you need to send the query specifying latitude and longitude of that location, as well as radius in which you want these cameras to be. The response to this request is a list of cameras in a JSON representation. Note: For latitude we use negative number south of equator and positive north of equator, for longitude negative values west of Prime Meridian and positive values east of Prime Meridian. Unit for the radius is kilometers.
 Example:
@@ -29,7 +29,13 @@ curl --request "GET" <cam2_domain>/query/lat=20.12,lon=13.621,radius=12.json
 ```
 In this example, the result would be a JSON representation of all cameras that are in the 12 kilometers radius from the point 20.12 degrees North, 13.621 East. Note: latitude and longitude can have up to 4 decimal places, while radius has to be an integer.
 <a name="count"></a>
-### Query by number 
+### Query by number
+If you want to get certain number of cameras that are closest to a given geographical location, you need to send the query specifying latitude and longitude of that location, as well as the number of cameras that you want to receive. The response to this request is a list of cameras in a JSON representation. Note: For latitude we use negative number south of equator and positive north of equator, for longitude negative values west of Prime Meridian and positive values east of Prime Meridian.
+Example:  
+```bash
+curl --request "GET" <cam2_domain>/query/lat=-11,lon=0.4562,count=54.json
+```
+In this example, the result would be a JSON representation of 54 cameras that are closest to the point 11 degrees South, 0.4562 East. Note: latitude and longitude can have up to 4 decimal places, while count has to be an integer.
 ### Filters <a name="filters"></a>
 
 <a name="post"></a>
