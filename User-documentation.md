@@ -4,7 +4,7 @@ The first thing you need to do when using the API is to [authenticate yourself](
 
 <a name="authentication"></a> 
 ## Authentication
-(Good luck Jianchang :) )
+(Good luck Jiancheng :) )
 
 <a name="query"></a>
 ## Queries
