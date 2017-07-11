@@ -5,7 +5,7 @@ The first thing you need to do when using the API is to [authenticate yourself](
 <a name="authentication"></a> 
 ## Authentication
 The authentication of CAM2API implements the client credential flow and it makes it possible to authenticate your request to the CAM2API without providing the identification every time. The access token would be a JWT type token and only stay valid for one hour. If you would like to extend the valid time for the access token, you can either request from the refresh_token endpoint before the refreshing time limit of the current access token wears out(1 day) or simply request for a new access token with client_id & client_secret.
-![diagram](https://image.ibb.co/j6BZCv/Untitled_Diagram.pn)
+![diagram](http://tinypic.com/r/zjjpmh/9)
 1.  Your application requests authorization 
 
 The request is sent to the /token/ endpoint of the authentication service:
