@@ -54,6 +54,7 @@ The request is sent to the /refresh_token/ endpoint of the authentication servic
 The request will include parameter in the request body:
 Request Body Parameters                    Value
 token                                      Required. Set it to access token before the refreshing time goes off.
+
 Example:
 ```bash
 curl -X POST http://127.0.0.1:8000/refresh_token.json -d token="eyJ0eXA...O6YKF44" 
