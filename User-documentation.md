@@ -11,6 +11,7 @@ The request will include parameters in the request body:
 Request Body Parameters          Value
 client_id                        Required. Set it to the client_id you acquired after registering your app.
 client_secret                    Required. Set it to the client_secret you acquired after registering your app.
+
 Example:
 ```bash
 curl -X POST http://127.0.0.1:8000/token.json -d client_id=<client_id> -d client_secret=<client_secret>
@@ -22,6 +23,7 @@ curl -X POST http://127.0.0.1:8000/token.json -d client_id=<client_id> -d client
 ```
 2. Use the access token to access CAM2API
 The JWT token allow you to access to all endpoints of the CAM2API without authorizing client_id&client_secret every time
+
 Example:
 ```bash
 curl -X GET -H "Authorization: JWT eyJ0eXA...O6YKF44" http://127.0.0.1:8000/cameras.json
