@@ -4,6 +4,8 @@ The first thing you need to do when using the API is to [authenticate yourself](
 
 <a name="authentication"></a> 
 ## Authentication
+The authentication of CAM2API implements the client credential flow and it makes it possible to authenticate your request to the CAM2API without providing the identification every time. The access token would be a JWT type token and only stay valid for one hour. If you would like to extend the valid time for the access token, you can either request from the refresh_token endpoint before the refreshing time limit of the current access token wears out(1 day) or simply request for a new access token with client_id & client_secret.
+  
 1.  Your application requests authorization 
 
 The request is sent to the /token/ endpoint of the authentication service:
@@ -17,7 +19,7 @@ Example:
 ```bash
 curl -X POST http://127.0.0.1:8000/token.json -d client_id=<client_id> -d client_secret=<client_secret>
 {
-  "expires in": 60
+  "expires in": 3600
   "token": "eyJ0eXA...O6YKF44"
   "token_type": "JWT"
 }
@@ -41,6 +43,23 @@ curl -X GET -H "Authorization: JWT eyJ0eXA...O6YKF44" http://127.0.0.1:8000/came
   "resolution_h": 1080,
   ...
 } 
+```
+
+3. Refresh the access token for CAM2API
+
+The access token can only be refreshed within one day since it got issued. 
+
+The request is sent to the /refresh_token/ endpoint of the authentication service.
+  POST http://127.0.0.1:8000/refresh_token/
+The request will include parameter in the request body:
+Request Body Parameters                    Value
+token                                      Required. Set it to access token before the refreshing time goes off
+Example:
+```bash
+curl -X POST http://127.0.0.1:8000/refresh_token.json -d token="eyJ0eXA...O6YKF44" 
+{
+  "token": eyJ0eXA...QiOjE0OT^C"
+}
 ```
 <a name="query"></a>
 ## Queries
