@@ -4,8 +4,40 @@ The first thing you need to do when using the API is to [authenticate yourself](
 
 <a name="authentication"></a> 
 ## Authentication
-(Good luck Jiancheng :) )
-
+1.  Your application requests authorization 
+The request is sent to the /token/ endpoint of the authentication service:
+   POST http://127.0.0.1:8000/token/
+The request will include parameters in the request body:
+Request Body Parameters          Value
+client_id                        Required. Set it to the client_id you acquired after registering your app.
+client_secret                    Required. Set it to the client_secret you acquired after registering your app.
+Example:
+```bash
+curl -X POST http://127.0.0.1:8000/token.json -d client_id=<client_id> -d client_secret=<client_secret>
+{
+  "expires in": 60
+  "token": "eyJ0eXA...O6YKF44"
+  "token_type": "JWT"
+}
+```
+2. Use the access token to access CAM2API
+The JWT token allow you to access to all endpoints of the CAM2API without authorizing client_id&client_secret every time
+Example:
+```bash
+curl -X GET -H "Authorization: JWT eyJ0eXA...O6YKF44" http://127.0.0.1:8000/cameras.json
+{
+  "camera_id": 123,
+  "city": "Shinjuku-ku",
+  "country": "JP"
+  "lat": 35.6895,
+  "lng": 139.6917,
+  "source": Google,
+  "source_url": "www.google.com",
+  "resolution_w": 1920,
+  "resolution_h": 1080,
+  ...
+} 
+```
 <a name="query"></a>
 ## Queries
 When querying the CAM2 database through our API, you can use three different methods:
