@@ -5,6 +5,7 @@ The first thing you need to do when using the API is to [authenticate yourself](
 <a name="authentication"></a> 
 ## Authentication
 1.  Your application requests authorization 
+
 The request is sent to the /token/ endpoint of the authentication service:
    POST http://127.0.0.1:8000/token/
 The request will include parameters in the request body:
@@ -22,6 +23,7 @@ curl -X POST http://127.0.0.1:8000/token.json -d client_id=<client_id> -d client
 }
 ```
 2. Use the access token to access CAM2API
+
 The JWT token allow you to access to all endpoints of the CAM2API without authorizing client_id&client_secret every time
 
 Example:
