@@ -8,7 +8,7 @@ Download Repository:
      git clone https://github.com/PurdueCam2Project/CAM2Camera
 
 ## Creating Local Settings
-Create Local Settings settings_local.py:
+Create Local Settings file in CAM2Camera/API/settings_local.py:
 
 ```python
 # Django settings for NetworkCamerasAPI project.
