@@ -105,7 +105,7 @@ Check Django Version:
      (venv)$ which django-admin.py
 
 ## Starting Django Server
-Create Database Migrations biased on models:
+Create Database Migrations biased on models **:
 
      python manage.py makemigrations
 
@@ -116,3 +116,5 @@ Migrate Models to Database:
 Start Server
 
      python manage.py runserver
+
+** If you are getting GEOSException, this is a known bug in this python package, and there is a quick fix. You need to edit function geos_version_info inside site-packages/django/contrib/gis/geos/libgeos.py, where you will replace the line ver = geos_version().decode() with ver = geos_version().decode().split(' ')[0].
