@@ -5,7 +5,7 @@ Install git:
 
 Download Repository:
 
-     git clone https://github.com/PurdueCam2Project/CAM2API
+     git clone https://github.com/PurdueCam2Project/CAM2Camera
 
 ## Creating Local Settings
 Create Local Settings settings_local.py:
