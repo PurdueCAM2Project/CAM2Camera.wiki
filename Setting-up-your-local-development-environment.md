@@ -1,4 +1,6 @@
 ## Setting Up git and Downloading Repository
+** This wiki is written for a Ubuntu user, in case you are running a different operating system, you will have to change the Ubuntu commands to the commands that suite your OS.
+
 Install git:
 
      sudo apt-get install git 
