@@ -63,7 +63,7 @@ Create API Database:
 
 Create Database User:
 
-     postgres=# CREATE USER cam2api WITH PASSWORD ‘123456';
+     postgres=# CREATE USER cam2api WITH PASSWORD '123456';
 
 Give user access:
 
